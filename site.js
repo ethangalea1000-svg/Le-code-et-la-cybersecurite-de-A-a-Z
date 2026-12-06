@@ -37,7 +37,7 @@ AZ.initSearch=function(){
   const q=(box.value||"").trim().toLocaleLowerCase("fr"),kind=filter?filter.value:"all";
   const results=items.filter(x=>(kind==="all"||kind===x.type)&&(!q||(x.name+" "+x.text).toLocaleLowerCase("fr").includes(q)));
   out.replaceChildren();
-  if(!results.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="Aucun résultat pour cette recherche.";out.appendChild(empty)}
+  if(!results.length){const empty=document.createElement("div");empty.className="search-empty";const glyph=document.createElement("span");glyph.setAttribute("aria-hidden","true");glyph.textContent="\u{1F50D}";const msg=document.createElement("p");msg.className="muted";msg.textContent=q?"Aucun résultat pour « "+q+" ».":"Aucun résultat dans cette catégorie.";const tip=document.createElement("p");tip.className="muted";tip.textContent="Essaie un autre mot (ex. DNS, Python, Git) ou parcours la liste des cours.";const link=document.createElement("a");link.className="btn";link.href="cours.html";link.textContent="Voir les cours →";empty.append(glyph,msg,tip,link);out.appendChild(empty)}
   results.slice(0,100).forEach(function(x){const card=document.createElement("article"),tag=document.createElement("span"),title=document.createElement("h3"),desc=document.createElement("p"),link=document.createElement("a");tag.className="tag";tag.textContent=x.type;title.textContent=x.name;desc.textContent=x.text;link.className="btn";link.href=x.href;link.textContent="Ouvrir →";card.append(tag,title,desc,link);out.appendChild(card)});
   if(status)status.textContent=results.length+" résultat"+(results.length>1?"s":"")+" affiché"+(results.length>1?"s":"")+".";
  }
@@ -466,4 +466,3 @@ syncGlobalNav();
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",setup,{once:true});
   else setup();
 })();
-
