@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ateliers du club Astro | Le Code &amp; Cyber</title>
+<style>
+:root{color-scheme:dark;font:1rem/1.52 system-ui;background:#10161d;color:#eef5fa;--line:#3b5366;--soft:#bbcedb;--mint:#86f4ba}*{box-sizing:border-box}body{margin:0}header,main{max-width:55rem;margin:auto;padding:0 1rem}header{border-bottom:1px solid var(--line)}a{color:var(--mint)}header a{display:inline-flex;align-items:center;min-height:44px}h1,h2,h3{line-height:1.17;margin:.4rem 0 .7rem}h1{font-size:clamp(2rem,7vw,3.2rem);max-width:19ch}h2{font-size:clamp(1.45rem,5vw,2.1rem)}h3{font-size:1.15rem}p{margin:.5rem 0 1rem}p:last-child{margin-bottom:0}.eyebrow{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--mint);font-weight:750;margin-top:1.05rem}.intro{color:var(--soft);max-width:60ch}.trail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:1.2rem 0}.trail a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:.35rem;border:1px solid var(--line);border-radius:.6rem;font-size:.9rem;text-decoration:none;overflow-wrap:anywhere}.trail a[aria-current]{border-color:var(--mint);background:#17322b;font-weight:700}.panel{background:#182632;border:1px solid var(--line);border-radius:1rem;padding:clamp(.75rem,3vw,1.4rem);margin-bottom:1rem}.rule{border-inline-start:3px solid #8bbddb;background:#111e28;padding:.65rem .75rem;border-radius:.4rem;margin:1rem 0}.rule summary{cursor:pointer;min-height:44px;display:list-item;align-content:center;font-weight:700}.grid{display:grid;gap:.65rem}.case{border:1px solid #50687b;border-radius:.6rem;margin:0;padding:.65rem .8rem;min-width:0;background:#111e28}.case p{margin:0 0 .4rem}.case label{display:block;font-weight:650;font-size:.92rem;margin-top:.55rem}select,button,.next a{font:inherit;min-height:44px;max-width:100%;padding:.5rem .65rem;border-radius:.5rem}select{width:100%;background:#1b2c3a;color:#eef5fa;border:1px solid #7590a4}button,.next a{border:1px solid var(--mint);background:#17322b;color:#f3fffa;cursor:pointer;font-weight:650}.next a{display:inline-flex;align-items:center}.next,#start-handoff,#start-compare{scroll-margin-bottom:12px}button.primary{background:var(--mint);color:#11241c}.row,.next{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}.out{padding:.7rem;background:#111e28;border-radius:.45rem;margin:.85rem 0;overflow-wrap:anywhere}.out.good{border-inline-start:3px solid var(--mint)}.out.warn{border-inline-start:3px solid #f4ca79}.out ul{margin:.35rem 0;padding-inline-start:1.35rem}.muted{color:var(--soft)}label.check{display:flex;align-items:center;min-height:44px;gap:.6rem}.check input{width:1.2rem;height:1.2rem;flex:none}fieldset{min-width:0;border:0;padding:0;margin:.8rem 0}legend{font-weight:750}.table{list-style:none;padding:0;display:grid;gap:.35rem;margin:.4rem 0}.table li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.2rem .8rem;border-bottom:1px solid var(--line);padding:.3rem 0}.table strong{color:var(--mint)}:focus-visible{outline:3px solid #f4ca79;outline-offset:3px}[hidden]{display:none!important}.small{font-size:.9rem}.footer{margin:1.6rem 0}.tag{font-size:.82rem;font-weight:750;color:var(--mint)}@media(min-width:49rem){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.trail a{justify-content:flex-start;padding-inline:.7rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><a href="cyber-defense.html">← Retour à Missions défense</a></header>
+<main>
+<p class="eyebrow">Le Code &amp; Cyber · Missions défense</p>
+<h1>Au poste de défense du club Astro</h1>
+<p class="intro">Trois exercices sur un club fictif. Tu peux commencer où tu veux. Rien n’est envoyé ni modifié en dehors de cette page.</p>
+<nav class="trail" aria-label="Choisir un atelier">
+<a href="#triage">1. Triage</a><a href="#droits">2. Accès</a><a href="#reprise">3. Reprise</a>
+</nav>
+<noscript><p>Ces simulations ont besoin de JavaScript pour vérifier tes décisions.</p></noscript>
+<section class="panel" id="triage" aria-labelledby="triage-title">
+<p class="tag">01 · Qualifier</p><h2 id="triage-title" tabindex="-1">Qu’est-ce qui passe en premier ?</h2>
+<p>Trois signalements arrivent. Attribue une priorité différente à chacun, selon le barème de ce club.</p>
+<details class="rule" open><summary>Le barème de l’exercice</summary><ul><li><strong>Priorité 1 :</strong> une action sensible inattendue est confirmée.</li><li><strong>Priorité 2 :</strong> le signal est inhabituel, sans action sensible confirmée.</li><li><strong>Priorité 3 :</strong> le signal est expliqué par une opération autorisée.</li></ul></details>
+<form id="triage-form" novalidate>
+<div class="grid">
+<div class="case"><h3>A · Maintenance</h3><p>18 h 06 : les inscriptions sont mises en pause. Le planning approuvé et l’équipe confirment une maintenance annoncée.</p><label for="prio-a">Priorité A</label><select id="prio-a"><option value="">Choisir</option><option value="1">1 · Traiter d’abord</option><option value="2">2 · Vérifier ensuite</option><option value="3">3 · Classer</option></select></div>
+<div class="case"><h3>B · Visibilité du dossier</h3><p>18 h 04 : visibilité « tout le club » confirmée dans la console. La responsable, seule habilitée à l’autoriser, confirme qu’elle ne l’a pas approuvé.</p><label for="prio-b">Priorité B</label><select id="prio-b"><option value="">Choisir</option><option value="1">1 · Traiter d’abord</option><option value="2">2 · Vérifier ensuite</option><option value="3">3 · Classer</option></select></div>
+<div class="case"><h3>C · Tentatives refusées</h3><p>18 h 03 : cinq connexions inhabituelles refusées. Aucune réussite relevée dans les traces fournies.</p><label for="prio-c">Priorité C</label><select id="prio-c"><option value="">Choisir</option><option value="1">1 · Traiter d’abord</option><option value="2">2 · Vérifier ensuite</option><option value="3">3 · Classer</option></select></div>
+</div>
+<div class="row"><button class="primary">Vérifier mon tri</button></div><div class="out" id="triage-out" role="status" hidden></div><button id="start-handoff" type="button" hidden>Préparer le compte rendu</button>
+</form>
+<form id="handoff" hidden novalidate>
+<fieldset><legend id="handoff-title" tabindex="-1">Que transmettre à la responsable ?</legend>
+<label class="check"><input type="radio" name="fact" value="rumor">18 h 04 : une personne a volé le dossier.</label>
+<label class="check"><input type="radio" name="fact" value="evidence">18 h 04 : la visibilité a changé sans autorisation. On ne sait pas encore qui a consulté le dossier.</label>
+<label class="check"><input type="radio" name="fact" value="none">Les connexions refusées prouvent que le dossier n’a pas été consulté.</label></fieldset>
+<button class="primary">Vérifier la transmission simulée</button><div class="out" id="handoff-out" role="status" hidden></div>
+</form>
+<div class="next" id="triage-next" hidden><a href="#droits">Suite : régler les accès →</a><button id="triage-reset" type="button">Rejouer le tri</button></div>
+</section>
+<section class="panel" id="droits" aria-labelledby="droits-title" hidden>
+<p class="tag">02 · Protéger</p><h2 id="droits-title" tabindex="-1">Qui peut faire quoi ?</h2>
+<p>Règle trois accès au planning interne. Le but : permettre le travail prévu et refuser le reste. C’est le principe du moindre privilège.</p>
+<details class="rule" open><summary>Les rôles disponibles</summary><ul><li><strong>Aucun :</strong> ne peut pas ouvrir le planning interne.</li><li><strong>Lecture :</strong> peut consulter, pas modifier ni partager.</li><li><strong>Édition :</strong> peut consulter et modifier, pas partager.</li><li><strong>Gestion :</strong> peut aussi modifier les partages.</li></ul></details>
+<form id="rights-form" novalidate><div class="grid">
+<div class="case"><h3>Aïcha</h3><p>Elle tient le planning à jour. Elle ne gère pas les partages.</p><label for="acl-a">Accès d’Aïcha</label><select id="acl-a"><option value="">Choisir</option><option value="0">Aucun</option><option value="1">Lecture</option><option value="2">Édition</option><option value="3">Gestion</option></select></div>
+<div class="case"><h3>Noé</h3><p>Il doit consulter le planning. Il ne modifie aucun horaire.</p><label for="acl-n">Accès de Noé</label><select id="acl-n"><option value="">Choisir</option><option value="0">Aucun</option><option value="1">Lecture</option><option value="2">Édition</option><option value="3">Gestion</option></select></div>
+<div class="case"><h3>Camille</h3><p>Sa mission est finie. Camille a encore l’ancien rôle de gestion, à réexaminer.</p><label for="acl-c">Accès de Camille</label><select id="acl-c"><option value="">Choisir</option><option value="0">Aucun</option><option value="1">Lecture</option><option value="2">Édition</option><option value="3" selected>Gestion</option></select></div>
+</div><div class="row"><button class="primary">Tester les accès simulés</button></div><div class="out" id="rights-out" role="status" hidden></div></form>
+<div class="next" id="rights-next" hidden><a href="#reprise">Suite : restaurer la copie →</a><button id="rights-reset" type="button">Rejouer les accès</button></div>
+</section>
+<section class="panel" id="reprise" aria-labelledby="reprise-title" hidden>
+<p class="tag">03 · Rétablir</p><h2 id="reprise-title" tabindex="-1">Restaurer sans perdre le planning</h2>
+<p>Le site fictif reste en pause. Essaie une copie sur un espace de test isolé, appelé « bac à sable ». Compare-la ensuite au planning approuvé.</p>
+<form id="restore-form" novalidate><fieldset><legend>Quelle copie tester en premier ?</legend>
+<label class="check"><input type="radio" name="snapshot" value="recent">Aujourd’hui, 10 h 00 · contrôle d’intégrité en échec</label>
+<label class="check"><input type="radio" name="snapshot" value="safe">Hier, 20 h 00 · contrôle d’intégrité réussi</label>
+</fieldset><button class="primary">Tester la copie isolée</button><div class="out" id="restore-out" role="status" hidden></div><button id="start-compare" type="button" hidden>Comparer les séances</button></form>
+<section id="compare" hidden aria-labelledby="compare-title">
+<h3 id="compare-title" tabindex="-1">Comparer les séances</h3>
+<div class="grid"><div class="case"><h3>Bac à sable</h3><ul class="table" id="sandbox-list"></ul></div><div class="case"><h3>Planning approuvé</h3><ul class="table" id="reference-list"></ul></div></div>
+<form id="repair-form" novalidate><fieldset><legend>Quelles séances faut-il ajouter ?</legend>
+<label class="check"><input type="checkbox" name="session" value="lune">17 h · Observer la Lune</label>
+<label class="check"><input type="checkbox" name="session" value="carte">18 h · Lire une carte du ciel</label>
+<label class="check"><input type="checkbox" name="session" value="meteores">19 h · Soirée météores</label>
+</fieldset><button class="primary">Compléter et comparer</button><div class="out" id="repair-out" role="status" hidden></div></form>
+</section>
+<div class="next" id="restore-next" hidden><a href="cyber-defense.html">Revenir aux Missions défense</a><button id="restore-reset" type="button">Rejouer la reprise</button></div>
+</section>
+<p class="footer muted small">Exercices d’initiation, sans vrai compte ni accès à un système externe. <a href="cyber-journaux.html">Autre atelier : Lire un journal</a>.</p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const lessons=['triage','droits','reprise'];
+function showLesson(move){const given=location.hash.slice(1), active=lessons.includes(given)?given:'triage'; for(const id of lessons){$(id).hidden=id!==active; const link=document.querySelector(`.trail a[href="#${id}"]`); if(id===active){link.setAttribute('aria-current','location');}else link.removeAttribute('aria-current');} if(move){$(`${active}-title`).focus({preventScroll:true});$(`${active}-title`).scrollIntoView({block:'start'});}}
+window.addEventListener('hashchange',()=>showLesson(true)); showLesson(false);
+function tell(id,message,good=false,items=[]){const area=$(id);const p=document.createElement('p');p.textContent=message;area.replaceChildren(p);if(items.length){const list=document.createElement('ul');for(const item of items){const li=document.createElement('li');li.textContent=item;list.append(li);}area.append(list);}area.className=`out ${good?'good':'warn'}`;area.hidden=false;}
+function jump(id){$(id).focus({preventScroll:true});$(id).scrollIntoView({block:'center'});}
+function view(id){$(id).scrollIntoView({block:'nearest'});}
+function conceal(...ids){for(const id of ids)$(id).hidden=true;}
+function form(id,fn){$(id).addEventListener('submit',event=>{event.preventDefault();fn(event.currentTarget);});}
+const prios=['prio-a','prio-b','prio-c'];
+function clearTriage(){conceal('triage-out','start-handoff','handoff','handoff-out','triage-next');$('handoff').reset();}
+$('triage-form').addEventListener('change',clearTriage);
+form('triage-form',()=>{
+ clearTriage();const choices=prios.map(id=>$(id).value);const missing=choices.indexOf('');
+ if(missing!==-1){tell('triage-out','Attribue une priorité à chaque signalement.');jump(prios[missing]);return;}
+ if(new Set(choices).size!==3){tell('triage-out','Les trois priorités doivent être différentes. Repère le cas prévu et celui où une action sensible est confirmée.');view('triage-out');return;}
+ if(choices.join('')!=='312'){tell('triage-out','Repars des preuves : un refus n’est pas une action réussie et une maintenance annoncée est un signal expliqué.');view('triage-out');return;}
+ tell('triage-out','Tri validé. Traite le changement confirmé avant les refus inhabituels. La maintenance est expliquée.',true);$('start-handoff').hidden=false;view('start-handoff');
+});
+$('start-handoff').onclick=()=>{$('handoff').hidden=false;jump('handoff-title');};
+$('handoff').addEventListener('change',()=>conceal('handoff-out','triage-next'));
+form('handoff',el=>{const fact=new FormData(el).get('fact');if(fact!=='evidence'){tell('handoff-out',fact?'Sépare ce qui est confirmé de ce qui ne l’est pas. Le changement de visibilité ne prouve pas une consultation.':'Choisis la note qui rapporte le fait confirmé.');view('handoff-out');return;}tell('handoff-out','Transmission validée dans la simulation. Donne l’heure, le fait vérifié et ce qui reste inconnu. Aucun message n’a été envoyé.',true);$('triage-next').hidden=false;view('triage-next');});
+$('triage-reset').onclick=()=>{$('triage-form').reset();clearTriage();jump('triage-title');};
+const accessIds=['acl-a','acl-n','acl-c'];
+const checks=[['Aïcha','modification',0,2,true],['Aïcha','partage',0,3,false],['Noé','lecture',1,1,true],['Noé','modification',1,2,false],['Camille','lecture',2,1,false]];
+$('rights-form').addEventListener('change',()=>conceal('rights-out','rights-next'));
+form('rights-form',()=>{const levels=accessIds.map(id=>$(id).value);const empty=levels.indexOf('');if(empty!==-1){tell('rights-out','Choisis un rôle pour chaque personne.');jump(accessIds[empty]);return;}let all=true;const results=checks.map(([name,action,index,minimum,expected])=>{const allowed=Number(levels[index])>=minimum, ok=allowed===expected;all=all&&ok;return `${name} · ${action} ${allowed?'autorisée':'refusée'} (${ok?'attendu':expected?'droit nécessaire':'droit en trop'}).`;});tell('rights-out',all?'5 tests réussis. Les bonnes actions passent, les autres sont bloquées. Retire les anciens droits quand une mission se termine.':'Lis les tests : vérifie aussi les actions qui doivent être refusées.',all,results);$('rights-next').hidden=!all;view(all?'rights-next':'rights-out');});
+$('rights-reset').onclick=()=>{$('rights-form').reset();conceal('rights-out','rights-next');jump('droits-title');};
+const reference=[{id:'lune',hour:'17 h',label:'Observer la Lune'},{id:'carte',hour:'18 h',label:'Lire une carte du ciel'}];const backup=[reference[0]];let sandbox=[];
+function renderList(id,list){$(id).replaceChildren(...list.map(item=>{const li=document.createElement('li'), hour=document.createElement('strong');hour.textContent=item.hour;li.append(hour,document.createTextNode(item.label));return li;}));}
+function clearRestore(){sandbox=[];$('repair-form').reset();conceal('restore-out','start-compare','compare','repair-out','restore-next');$('sandbox-list').replaceChildren();}
+$('restore-form').addEventListener('change',clearRestore);
+form('restore-form',el=>{clearRestore();const pick=new FormData(el).get('snapshot');if(pick!=='safe'){tell('restore-out',pick?'Test bloqué : l’intégrité de cette copie n’est pas vérifiée. Une copie plus récente n’est pas forcément utilisable.':'Choisis une copie à tester.');view('restore-out');return;}sandbox=backup.map(item=>({...item}));renderList('sandbox-list',sandbox);renderList('reference-list',reference);tell('restore-out','Copie chargée dans le bac à sable. Compare les deux listes avant de compléter le planning.',true);$('start-compare').hidden=false;view('start-compare');});
+$('start-compare').onclick=()=>{$('compare').hidden=false;jump('compare-title');};
+$('repair-form').addEventListener('change',()=>{sandbox=backup.map(item=>({...item}));renderList('sandbox-list',sandbox);conceal('repair-out','restore-next');});
+form('repair-form',el=>{if($('compare').hidden)return;const picks=new FormData(el).getAll('session');const present=new Set(backup.map(item=>item.id));const missing=reference.filter(item=>!present.has(item.id));if(picks.length!==missing.length||missing.some(item=>!picks.includes(item.id))){tell('repair-out','Aucune séance ajoutée. Cherche ce qui manque dans le bac à sable et qui figure bien dans le planning approuvé.');view('repair-out');return;}sandbox=[...backup,...missing].map(item=>({...item}));renderList('sandbox-list',sandbox);const ok=JSON.stringify(sandbox)===JSON.stringify(reference);if(ok){tell('repair-out','Reprise testée : 2 séances sur 2 concordent. Le vrai réflexe : traiter la cause, vérifier les accès et obtenir le feu vert de la personne responsable avant de rouvrir. Le site fictif reste en pause.',true);$('restore-next').hidden=false;view('restore-next');}});
+$('restore-reset').onclick=()=>{$('restore-form').reset();clearRestore();jump('reprise-title');};
+</script>
+</body></html>
