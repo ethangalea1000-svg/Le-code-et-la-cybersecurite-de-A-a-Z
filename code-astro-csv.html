@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Lire un petit tableau CSV | Le Code &amp; Cyber</title>
+<style>
+:root{color-scheme:dark;font:1rem/1.55 system-ui,sans-serif;background:#10161d;color:#eef5fa;--mint:#86f4ba;--soft:#bdcfdb;--line:#456076}*{box-sizing:border-box}body{margin:0}main{max-width:46rem;margin:auto;padding:clamp(1rem,4vw,2.4rem)}a{color:var(--mint)}h1,h2{line-height:1.15;margin:.25rem 0 .7rem}h1{font-size:clamp(2.1rem,8vw,3.3rem);max-width:16ch}h2{font-size:clamp(1.35rem,5vw,1.8rem)}p{margin:.65rem 0}.tag{font-size:.8rem;font-weight:750;letter-spacing:.12em;color:var(--mint);margin:1.4rem 0 .3rem}.lead{font-size:1.12rem;color:var(--soft);max-width:62ch}.panel{margin:1.35rem 0;padding:clamp(.9rem,4vw,1.4rem);background:#182632;border:1px solid var(--line);border-radius:.85rem}.panel label{display:inline-block;font-weight:700;margin:.55rem 0 .3rem}textarea,pre{width:100%;background:#10161d;color:#eef5fa;border:1px solid var(--line);border-radius:.5rem;padding:.75rem;font:1rem/1.5 ui-monospace,monospace}textarea{min-height:9.2rem;resize:vertical}pre{white-space:pre-wrap;overflow-wrap:anywhere}button{padding:.55rem .8rem;min-height:44px;border-radius:.5rem;border:1px solid var(--mint);background:var(--mint);color:#14251b;font:inherit;font-weight:750;cursor:pointer}.secondary{background:transparent;color:var(--mint)}.row{display:flex;flex-wrap:wrap;gap:.6rem;margin:.65rem 0}.result{border-left:3px solid var(--mint);padding:.45rem .8rem;background:#101b24;margin-top:.85rem;overflow-wrap:anywhere}.result:not(.warning) h3{color:var(--mint)}.warning{border-color:#f4ca79}.hint{color:var(--soft)}.result h3{margin:.1rem 0 .4rem;font-size:1.18rem}.result ul{padding-left:1.3rem;margin:.65rem 0}summary{cursor:pointer;font-weight:700;min-height:44px;align-content:center}a:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #f4ca79;outline-offset:3px}[hidden]{display:none!important}</style>
+</head><body><main>
+<a href="code-astro.html">← Parcours code et terminal</a>
+<p class="tag">LE CODE &amp; CYBER · MINI-ATELIER</p>
+<h1>Lire un petit tableau CSV</h1>
+<p class="lead">Le club Astro veut compter ses places libres. Lis un tableau, repère une ligne incorrecte et compare ton résultat à celui du programme.</p>
+<section class="panel" aria-labelledby="temp"><h2 id="temp">1. Fais une prévision</h2><p>Chaque ligne donne une séance et son nombre de places. Le point-virgule sépare les deux colonnes. Zéro veut dire « complet » et compte comme une ligne valide.</p><p>Avant de lancer la lecture, quel total attends-tu si tu ignores la ligne incorrecte ?</p></section>
+<section class="panel" aria-labelledby="test"><h2 id="test">2. Vérifie et corrige</h2><p id="format" class="hint">Exercice fictif, sans envoi ni sauvegarde. Garde l’en-tête <code>seance;places</code>. Utilise de 0 à 99 places, en nombre entier. Ici, pas de guillemets ni de point-virgule dans les noms.</p>
+<label for="csv">Tableau du club Astro</label>
+<textarea id="csv" aria-describedby="format" rows="5" maxlength="2000" spellcheck="false" readonly>seance;places
+Lune;4
+Saturne;0
+Mars;deux
+Jupiter;3</textarea>
+<div id="actions" class="row" hidden><button id="read" type="button">Lire le tableau</button><button id="reset" type="button" class="secondary">Remettre l’exemple</button></div>
+<noscript><p>Sans JavaScript : Lune et Jupiter donnent 7 places, Saturne est complète et Mars doit être corrigée avant de compter ses places.</p></noscript>
+<div id="output" role="status" aria-live="polite" aria-atomic="true" class="result" hidden><h3 id="total"></h3><p id="accepted"></p><ul id="problems"></ul></div></section>
+<section class="panel"><h2 id="same">3. Retrouve la logique en Python</h2><p>Après avoir séparé les colonnes, le programme garde les lignes valides. Il affiche les autres à part au lieu de deviner leur valeur.</p>
+<details><summary>Voir un exemple Python</summary><pre><code>import csv
+import re
+from io import StringIO
+
+def lire_places(texte):
+    lignes = csv.reader(StringIO(texte), delimiter=";")
+    if next(lignes, []) != ["seance", "places"]:
+        raise ValueError("En-tête attendu : seance;places")
+    total, erreurs = 0, []
+    for numero, ligne in enumerate(lignes, start=2):
+        if not ligne or (len(ligne) == 1 and not ligne[0].strip()):
+            continue
+        if (len(ligne) != 2 or not ligne[0].strip()
+                or re.fullmatch(r"[0-9]{1,2}", ligne[1].strip()) is None):
+            erreurs.append(numero)
+            continue
+        total += int(ligne[1].strip())
+    return total, erreurs</code></pre><p class="hint">Le module standard <code>csv</code> accepte aussi des formats plus riches. Ici, on compare la logique sur le format simple indiqué au-dessus.</p></details>
+<p>Essaie ensuite de corriger <code>Mars;deux</code> en <code>Mars;2</code> et de prévoir le nouveau total.</p></section>
+<p><a href="code-astro-bulletin.html">Revenir au projet Bulletin Astro</a></p>
+</main><script>
+'use strict';
+const by=id=>document.getElementById(id), csv=by('csv'), example=csv.value, output=by('output');
+function read(text){
+ const lines=text.split(/\r\n|\n|\r/), header=lines.shift();
+ if(header!=='seance;places')return{error:'En-tête attendu : seance;places.'};
+ let total=0, accepted=0;const problems=[];
+ for(const [i,line] of lines.entries()){
+  if(!line.trim())continue;
+  const cells=line.split(';'), places=cells[1]?.trim();
+  if(cells.length!==2||!cells[0].trim()||line.includes('"')||!(/^[0-9]{1,2}$/.test(places))){problems.push('Ligne '+(i+2)+' : indique un nom et un entier de 0 à 99.');continue;}
+  total+=Number(places);accepted++;
+ }
+ return {total,accepted,problems};
+}
+function inspect(){
+ const result=read(csv.value), errors=result.error?[result.error]:result.problems;
+ by('total').textContent=result.error?'Tableau non lu':result.total+' '+(result.total===1?'place libre':'places libres');
+ by('accepted').textContent=result.error?'Corrige l’en-tête, puis relance la lecture.':(!result.accepted?'Aucune séance valide.':result.accepted+' '+(result.accepted===1?'séance valide.':'séances valides.'));
+ const problems=by('problems');problems.replaceChildren(...errors.map(s=>{const node=document.createElement('li');node.textContent=s;return node;}));problems.hidden=!errors.length;
+ output.classList.toggle('warning',errors.length>0);output.hidden=false;
+}
+by('read').addEventListener('click',inspect);by('reset').addEventListener('click',()=>{csv.value=example;output.hidden=true;csv.focus();});
+csv.addEventListener('input',()=>{output.hidden=true;});csv.readOnly=false;by('actions').hidden=false;
+</script></body></html>
